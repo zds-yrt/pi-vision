@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "local.pi-vision",
+  "name": "Pi Vision",
+  "version": "0.1.0",
+  "description": "让模型直接查看本地图片：支持读取图片内容块以及列出最近图片。",
+  "main": "main.js",
+  "contributes": {
+    "agentTools": [
+      {
+        "name": "read_image",
+        "description": "读取本地图片并让模型直接看到画面内容（png/jpg/jpeg/webp/gif/bmp/avif）。支持绝对路径或当前工作区内的相对路径。",
+        "risk": "medium",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "description": "图片路径。支持绝对路径或当前工作区内的相对路径。"
+            },
+            "maxMb": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 32,
+              "description": "可选，覆盖默认 8 MiB 上限，最大 32 MiB。"
+            }
+          },
+          "required": ["path"]
+        }
+      },
+      {
+        "name": "list_recent_images",
+        "description": "列出指定目录（默认当前工作区）中最近修改的图片；仅扫描直接子项，最多检查 5000 项并返回最多 100 条。",
+        "risk": "medium",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dir": {
+              "type": "string",
+              "maxLength": 4096,
+              "description": "要扫描的目录；留空则使用当前工作区根目录。相对路径必须位于工作区内。"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "最多返回多少条，默认 20，上限 100。"
+            }
+          },
+          "required": []
+        }
+      }
+    ]
+  },
+  "permissions": ["agent.tool.register"],
+  "engines": {
+    "piDesktop": ">=0.9.0"
+  },
+  "activationEvents": ["onStartup"]
+}
